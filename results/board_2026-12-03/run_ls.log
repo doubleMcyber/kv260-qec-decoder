@@ -1,0 +1,43 @@
+== 23:13:41 start; uptime  23:13:41 up 1 day,  2:16,  1 user,  load average: 0.01, 0.01, 0.00
+== 23:13:41 ls15 sha256 c7d35be40b8541f3d645d69ef3f1d333267c6af8ed4d117763517ed249eca5ee
+remove from slot 0 returns: -1 (Error)
+ls15: loaded to slot 0
+                   pl0_ref_mux        1        1        0   999999990          0     0  50000         Y
+                      pl0_ref_div1       1        1        0   999999990          0     0  50000         Y
+                         pl0_ref_div2       1        1        0   111111110          0     0  50000         Y
+                            pl0_ref       2        2        0   111111110          0     0  50000         Y
+== 23:13:42 ls15 pl0 111111110 Hz (max 111111111)
+== 23:13:42 ls15_bench start: python3 bench_ls15.py bench_vectors.txt.gz --afi-fs 128 --out /home/ubuntu/bench/out/ls15_results.csv
+== 23:13:46 ls15_bench OK (PASS): LS15 streams=300 windows=4860 mismatches=0 bad_clocks=0 bad_id=0 overruns=0 capture_errors=0 timeouts=0 cadence=137 rounds=50580 worst_latency=9441 clk (88.116 us) mean_latency=7884.0 clk (73.584 us) -> PASS
+== 23:13:46 ls15_control_136 start: python3 bench_ls15.py bench_vectors.txt.gz --cadence 136 --limit 5 --out /home/ubuntu/bench/out/ls15_control_136.csv
+== 23:13:46 ls15_control_136 OK (FAIL): LS15 streams=5 windows=0 mismatches=95 bad_clocks=0 bad_id=0 overruns=5 capture_errors=0 timeouts=0 cadence=136 rounds=0 worst_latency=0 clk (0.000 us) mean_latency=0.0 clk (0.000 us) -> FAIL
+== 23:13:46 ls15_control_inject start: python3 bench_ls15.py bench_vectors.txt.gz --inject --limit 5 --out /home/ubuntu/bench/out/ls15_control_inject.csv
+== 23:13:47 ls15_control_inject OK (FAIL): LS15 streams=5 windows=95 mismatches=1 bad_clocks=0 bad_id=0 overruns=0 capture_errors=0 timeouts=0 cadence=137 rounds=990 worst_latency=9441 clk (88.116 us) mean_latency=7911.8 clk (73.844 us) -> FAIL
+== 23:13:47 ls16 sha256 e25d2f6604a710a367e3c6600f201b76957768d6f9a321a91bc9233d1991655d
+remove from slot 0 returns: 0 (Ok)
+ls16: loaded to slot 0
+                   pl0_ref_mux        1        1        0   999999990          0     0  50000         Y
+                      pl0_ref_div1       1        1        0   999999990          0     0  50000         Y
+                         pl0_ref_div2       1        1        0   124999999          0     0  50000         Y
+                            pl0_ref       2        2        0   124999999          0     0  50000         Y
+== 23:13:48 ls16 pl0 124999999 Hz (max 125000000)
+== 23:13:48 ls16_bench start: python3 bench_ls16.py bench_vectors.txt.gz --afi-fs 128 --out /home/ubuntu/bench/out/ls16_results.csv
+== 23:13:52 ls16_bench OK (PASS): LS16 streams=300 windows=4860 mismatches=0 bad_clocks=0 bad_id=0 overruns=0 capture_errors=0 timeouts=0 cadence=137 rounds=50580 worst_latency=9441 clk (75.529 us) mean_latency=7884.0 clk (63.073 us) -> PASS
+== 23:13:52 ls16_control_136 start: python3 bench_ls16.py bench_vectors.txt.gz --cadence 136 --limit 5 --out /home/ubuntu/bench/out/ls16_control_136.csv
+== 23:13:52 ls16_control_136 OK (FAIL): LS16 streams=5 windows=0 mismatches=95 bad_clocks=0 bad_id=0 overruns=5 capture_errors=0 timeouts=0 cadence=136 rounds=0 worst_latency=0 clk (0.000 us) mean_latency=0.0 clk (0.000 us) -> FAIL
+== 23:13:52 ls16_control_inject start: python3 bench_ls16.py bench_vectors.txt.gz --inject --limit 5 --out /home/ubuntu/bench/out/ls16_control_inject.csv
+== 23:13:53 ls16_control_inject OK (FAIL): LS16 streams=5 windows=95 mismatches=1 bad_clocks=0 bad_id=0 overruns=0 capture_errors=0 timeouts=0 cadence=137 rounds=990 worst_latency=9441 clk (75.529 us) mean_latency=7911.8 clk (63.295 us) -> FAIL
+== 23:13:53 ls21 sha256 4861758aa57184a0959eacafa68511ce095f47fbd1259b601915ce969d529882
+remove from slot 0 returns: 0 (Ok)
+ls21: loaded to slot 0
+                   pl0_ref_mux        1        1        0   999999990          0     0  50000         Y
+                      pl0_ref_div1       1        1        0   999999990          0     0  50000         Y
+                         pl0_ref_div2       1        1        0   124999999          0     0  50000         Y
+                            pl0_ref       2        2        0   124999999          0     0  50000         Y
+== 23:13:54 ls21 pl0 124999999 Hz (max 125000000)
+== 23:13:54 ls21_bench start: python3 bench_ls21.py bench_vectors.txt.gz --afi-fs 128 --out /home/ubuntu/bench/out/ls21_results.csv
+== 23:13:56 ls21_bench OK (PASS): LS21 shots=1008/1008 mismatches=0 overruns=0 errors=0 bad_window_or_id=0 timeouts=0 latency_differs=0 mean=949.0 median=869.5 p99=2108 worst=2573 clk mean_us=7.592 worst_us=20.584 wall=1.2 s -> PASS
+== 23:13:56 ls21_control_inject start: python3 bench_ls21.py bench_vectors.txt.gz --afi-fs 128 --inject 500 --out /home/ubuntu/bench/out/ls21_control_inject.csv
+== 23:13:57 ls21_control_inject OK (FAIL): LS21 shots=1008/1008 mismatches=1 overruns=0 errors=0 bad_window_or_id=0 timeouts=0 latency_differs=0 mean=949.0 median=869.5 p99=2108 worst=2573 clk mean_us=7.592 worst_us=20.584 wall=1.2 s -> FAIL
+remove from slot 0 returns: 0 (Ok)
+== 23:13:58 ALL BENCHES DONE

@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+title: "A surface-code decoder on an AMD Kria KV260, measured on Google Willow data"
+type: software
+authors:
+  - family-names: Moenius
+    given-names: Marlon
+license: Apache-2.0
+repository-code: "https://github.com/doubleMcyber/kv260-qec-decoder"
+version: "1.0.0"
+date-released: "2026-12-07"
+keywords:
+  - quantum error correction
+  - surface code
+  - union-find decoder
+  - FPGA
+  - real-time decoding
+references:
+  - type: dataset
+    title: "Data for \"Quantum error correction below the surface code threshold\""
+    authors:
+      - name: "Google Quantum AI"
+    doi: "10.5281/zenodo.13273331"
+    license: CC-BY-4.0
+  - type: article
+    title: "Quantum error correction below the surface code threshold"
+    authors:
+      - family-names: Acharya
+        given-names: Rajeev
+      - name: "Google Quantum AI and Collaborators"
+    journal: Nature
+    volume: 638
+    start: 920
+    end: 926
+    year: 2025
+    identifiers:
+      - type: other
+        value: "arXiv:2408.13687"

@@ -1,0 +1,84 @@
+# Evidence
+
+Each claim in `README.md`, the file it rests on, and how it can fail.
+
+## Claims and files
+
+| Claim | Evidence in this repository | Recompute with |
+|---|---|---|
+| 1,008 of 1,008 board frames equal the reference | `results/board_2026-12-03/ls21_results.csv` (columns `frame`, `expected`), verdict line in `ls21_bench.log` | `demo/live_demo.py --replay ...` |
+| Every board latency equals Verilator to the clock | the same CSV (`latency_clocks`, `expected_latency`); `board/expected_ls21.tsv` | `scripts/make_figures.py` (exits nonzero if they differ) |
+| Mean 949.0, median 869.5, p99 2,108, worst 2,573 clocks | the same CSV | `scripts/make_figures.py`, `demo/live_demo.py --replay` |
+| 0 overruns on the board | the same CSV (`overrun`) and the verdict line | as above |
+| The check can fail | `results/board_2026-12-03/ls21_control_inject.log` and `.csv`: one expected frame flipped, FAIL with `mismatches=1` | read the log |
+| Bitstream on the board is the one in this repository | `results/board_2026-12-03/run_ls.log`, line `ls21 sha256 4861758a...` ; `board/SHA256SUMS` | `sha256sum board/ls21.bit.bin` |
+| PL clock 124.998749 MHz | `board/ls21.dtso`; `run_ls.log` line `ls21 pl0` (the kernel reports 124999999 Hz) | |
+| 28,000 Verilator shots: mean 946.5, worst 4,330 clocks, 0 overruns, all frames equal | `results/verilator_28000/per_shot_all.csv` | `scripts/make_figures.py` |
+| Logical failures 318 / 274 / 198 of 1,008 | `accuracy/ler_ls21_board.log`, from `accuracy/ler.py` on the board CSV and `accuracy/ler_refs.tsv` | `python3 accuracy/ler.py results/board_2026-12-03/ls21_results.csv` |
+| Timing met at 8.000 ns | Vivado reports, not included (see below) | rebuild with `vivado/` |
+
+## Latency
+
+The PL starts a counter on the clock it accepts a shot's final detector layer and stops it on the clock the logical
+frame bit is valid. The bench reads it from the RESULT_LATENCY register (see the register map at the top of
+`rtl/d1_pl.v`). The detector layers of a shot come from an on-chip buffer that the bench fills before the shot
+starts; the PL releases one layer every 137 clocks. After the final real layer it feeds the zero padding layers that
+complete the last 21-round period, one per clock. That padding happens after the counter starts, so its time is
+included in the measured latency.
+
+Verilator runs the same four Verilog files through `sim/tb_srv.cpp`, a register server that the bench drives with
+`--sim` exactly as it drives `/dev/mem` on the board. The clock-exact agreement on all 1,008 shots is the evidence
+that the routed bitstream behaves as the simulated RTL on these shots. No post-route simulation and no formal
+equivalence check was run.
+
+## Keeping pace (throughput)
+
+`bd_top.v` has one A core and one B core. Every 21 rounds a window starts on each. The overrun flag is set if a
+window is due while its core is still busy (or its one-deep queue is full). Each window has a fixed deadline of
+2,870 clocks; a window that reaches it returns a fallback answer, and the core is free within 2,871 clocks. 21 rounds
+at 137 clocks are 2,877 clocks, so the core is always free in time. At 136 clocks per round (2,856 clocks) that
+argument fails.
+
+Controls, run in Verilator during development (the logs are not part of this repository):
+
+- Capacity: of 8 shot streams in which an A window hits the deadline, 8 overrun at 136 clocks per round and 0 at
+  137 (with correct frames). 48 ordinary streams did not overrun at 136, because their windows finish early.
+- Lockstep: each new core was run against the unchanged reference core on 6,400 A windows and 5,560 B windows. 31 A
+  windows reached the deadline and returned the fallback answer; no B window did, so the B timeout control had
+  nothing to act on and that one control could not be tested. Deliberately broken cores (short peeling,
+  non-converging growth, wrong timeout) were detected.
+- Accuracy control: a deliberately shortened core gave frame mismatches, and an injected frame flip gave exactly one
+  mismatch.
+
+On the board, the 1,008-shot run had 0 overruns. No board run at 136 clocks was made for this design.
+
+## Timing closure
+
+Vivado 2025.2, part xck26-sfvc784-2LV-c, `vivado/vivado_lat.tcl` strategy 2 (reusing the synthesis of a strategy-1
+run): worst setup slack +0.017 ns, total negative slack 0.000 ns, worst hold slack +0.017 ns, 0 routing errors,
+"All user specified timing constraints are met." 87,772 LUTs (74.94%), 66,959 registers (28.59%). DRC on the routed
+design reported warnings only. The worst setup path runs inside a B core (13 logic levels, 7.776 ns). The strategy-1
+run on its own missed timing (worst setup slack -0.417 ns). The reports are not included; the build was not rerun
+for this repository.
+
+## RTL identity
+
+`rtl/SHA256SUMS` lists the four Verilog files. They are byte-identical to the files the bitstream was built from.
+`bd_top.v`, `core_a.v` and `core_b.v` are generated by scripts that are not in this repository; their comments
+mention the generator's file names. `d1_pl.v` is hand-written.
+
+## Accuracy
+
+`accuracy/ler.py` compares the board frame of each shot with Google's recorded observable flip and counts failures.
+`accuracy/ler_refs.tsv` holds, per shot, the observable, the software model's frame and the PyMatching 2.4.0 and
+correlated PyMatching outcomes, computed with the error model stored in each Willow directory. The board frames equal
+the software model's on all 1,008 shots, so the board's failure count is the model's.
+
+## Not established
+
+- No machine-checked proof covers this RTL. A Lean development of union-find decoding exists from the same project,
+  but it proves properties of an unweighted union-find model on abstract graphs and is not linked to this Verilog, so
+  it is not included and nothing here relies on it.
+- No bound on latency. 4,330 clocks is the worst seen in 28,000 simulated shots, not a maximum.
+- No live quantum processor, no transport latency, distance 7 only, shots of 10 to 250 rounds.
+- The decoder is less accurate than PyMatching on these shots.

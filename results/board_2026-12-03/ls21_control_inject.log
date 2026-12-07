@@ -1,0 +1,5 @@
+vectors bench_vectors.txt.gz shots=1008 sha256=451ed29152ab6cbc5ece1b933c053c55ca90d594a14064cc8304208ca73d2010 expected /home/ubuntu/bench/board/kv260_ls21/expected_ls21.tsv rows=1008 cadence=137 backend=devmem
+AFI_FS 0x00000a00 -> 0x00000a00
+measured RESULT_LATENCY over 1008 shots: mean 949.0 clk (7.592 us)  median 869.5 clk (6.956 us)  p99 2108 clk (16.864 us)  worst 2573 clk (20.584 us)  best 178 clk (1.424 us)
+Verilator (expected_ls21.tsv), same shots: mean 949.0 clk (7.592 us)  median 869.5 clk (6.956 us)  p99 2108 clk (16.864 us)  worst 2573 clk (20.584 us)  best 178 clk (1.424 us)
+LS21 shots=1008/1008 mismatches=1 overruns=0 errors=0 bad_window_or_id=0 timeouts=0 latency_differs=0 mean=949.0 median=869.5 p99=2108 worst=2573 clk mean_us=7.592 worst_us=20.584 wall=1.2 s -> FAIL

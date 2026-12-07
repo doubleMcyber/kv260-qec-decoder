@@ -1,0 +1,7 @@
+Copyright 2026 Marlon Moenius
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+board/bench_vectors.txt.gz and accuracy/ler_refs.tsv are derived from 'Data for "Quantum error correction below
+the surface code threshold"' by Google Quantum AI (Zenodo, https://doi.org/10.5281/zenodo.13273331), licensed under
+CC-BY-4.0 (https://creativecommons.org/licenses/by/4.0/). See data/README.md for the changes made.

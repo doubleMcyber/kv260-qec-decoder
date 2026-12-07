@@ -1,0 +1,30 @@
+// Device-tree overlay for the LS21 bitstream (timing met at 8.000 ns).
+// Compile on the board:
+//   dtc -@ -I dts -O dtb -o ls21.dtbo ls21.dtso
+// It loads ls21.bit.bin through the FPGA manager and turns on pl_clk0 (zynqmp_clk 71) at 125 MHz nominal.
+// pl_clk0 comes from IOPLL 1499.985 MHz through integer dividers: 1499.985 / 12 = 124.998749 MHz (8.000 ns).
+// 1499.985 / 11 = 136.4 MHz would break timing. 125000000 Hz gives divisor 12 whether the driver picks the nearest
+// rate or the nearest rate at or below.
+/dts-v1/;
+/plugin/;
+/ {
+    fragment@0 {
+        target = <&fpga_full>;
+        __overlay__ {
+            firmware-name = "ls21.bit.bin";
+        };
+    };
+    fragment@1 {
+        target = <&amba>;
+        __overlay__ {
+            clocking0: clocking0 {
+                #clock-cells = <0>;
+                compatible = "xlnx,fclk";
+                clocks = <&zynqmp_clk 71>;
+                assigned-clocks = <&zynqmp_clk 71>;
+                assigned-clock-rates = <125000000>;
+                clock-output-names = "fabric_clk";
+            };
+        };
+    };
+};

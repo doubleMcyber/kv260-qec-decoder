@@ -1,0 +1,18 @@
+$ python3 accuracy/ler.py results/board_2026-12-03/ls21_results.csv
+results results/board_2026-12-03/ls21_results.csv sha256 7352a84118921039..., refs sha256 c521fbf1c860d3af...
+-- all shots (1008), logical failures:
+  board                    318 / 1008  =  31.55%   95% CI  28.75 ..  34.48%
+  bench decoder (sw)       318 / 1008  =  31.55%   95% CI  28.75 ..  34.48%
+  PyMatching               274 / 1008  =  27.18%   95% CI  24.53 ..  30.01%
+  correlated PyMatching    198 / 1008  =  19.64%   95% CI  17.31 ..  22.21%
+-- X shots (504), logical failures:
+  board                    161 / 504   =  31.94%   95% CI  28.02 ..  36.14%
+  bench decoder (sw)       161 / 504   =  31.94%   95% CI  28.02 ..  36.14%
+  PyMatching               134 / 504   =  26.59%   95% CI  22.92 ..  30.61%
+  correlated PyMatching    122 / 504   =  24.21%   95% CI  20.67 ..  28.13%
+-- Z shots (504), logical failures:
+  board                    157 / 504   =  31.15%   95% CI  27.26 ..  35.32%
+  bench decoder (sw)       157 / 504   =  31.15%   95% CI  27.26 ..  35.32%
+  PyMatching               140 / 504   =  27.78%   95% CI  24.05 ..  31.85%
+  correlated PyMatching     76 / 504   =  15.08%   95% CI  12.22 ..  18.47%
+LER shots=1008 board=318 bench_sw=318 pm=274 pmc=198 board_vs_sw_differ=0 -> CONSISTENT
